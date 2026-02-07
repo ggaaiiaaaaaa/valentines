@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+    <meta name="description" content="A special Valentine's Day message made just for you">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- EmailJS SDK for email notifications -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="customCursor"></div>
+
+    <!-- Floating Particles Container -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Music Toggle Button -->
+    <button class="music-toggle" id="musicToggle" aria-label="Toggle background music">
+        <i data-lucide="music" class="icon"></i>
+        <span class="music-status">Play Music</span>
+    </button>
+
+    <!-- Background Music - Add your own lover.mp3 file -->
+    <audio id="bgMusic" loop>
+        <source src="lover.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Section 1: Hero / Landing -->
+    <section class="hero" id="hero">
+        <div class="hero-gradient"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Hi Babb, I made this for you.</h1>
+            <p class="hero-subtitle">A little story of us</p>
+            <button class="btn btn-primary" id="startStory">
+                <span>Start the Story</span>
+                <i data-lucide="chevron-down" class="icon btn-arrow"></i>
+            </button>
+        </div>
+        <div class="hero-sparkles" id="heroSparkles"></div>
+    </section>
+
+    <!-- Section 2: Our Story Timeline -->
+    <section class="timeline-section" id="timeline">
+        <div class="container">
+            <h2 class="section-title">Where It All Started</h2>
+            <p class="section-subtitle">Every love story has a beginning... this is ours</p>
+
+            <div class="timeline">
+                <div class="timeline-item" data-aos="fade-up">
+                    <div class="timeline-card" data-modal="1">
+                        <div class="timeline-date">That Special Night</div>
+                        <h3 class="timeline-title">When It All Began</h3>
+                        <p class="timeline-preview">Your debut, my confession...</p>
+                        <span class="timeline-more">Click to read more</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="timeline-card" data-modal="2">
+                        <div class="timeline-date">The Beginning</div>
+                        <h3 class="timeline-title">First Chat</h3>
+                        <p class="timeline-preview">Our first conversation after that special night...</p>
+                        <span class="timeline-more">Click to read more</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="timeline-card" data-modal="3">
+                        <div class="timeline-date">Falling Deeper</div>
+                        <h3 class="timeline-title">The Moment I Knew</h3>
+                        <p class="timeline-preview">When I realized you were the one...</p>
+                        <span class="timeline-more">Click to read more</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="timeline-card" data-modal="4">
+                        <div class="timeline-date">Now & Forever</div>
+                        <h3 class="timeline-title">Still Falling For You</h3>
+                        <p class="timeline-preview">Every day I love you more...</p>
+                        <span class="timeline-more">Click to read more</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Modal -->
+    <div class="modal" id="timelineModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Close modal">
+                <i data-lucide="x" class="icon"></i>
+            </button>
+            <div class="modal-body">
+                <h3 class="modal-title" id="modalTitle"></h3>
+                <p class="modal-text" id="modalText"></p>
+                <div class="modal-image" id="modalImage"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 3: Memory Gallery -->
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Our Memories</h2>
+            <p class="section-subtitle">Tap to reveal the message</p>
+
+            <div class="gallery-grid">
+                <!-- Memory 1: First Meeting/First Photo Together -->
+                <!-- Add multiple images separated by commas in data-images -->
+                <div class="polaroid"
+                    data-message="The moment I first saw you, my heart knew something special was about to happen..."
+                    data-images="images/first.jpg,images/first2.jpg,images/first3.jpg">
+                    <div class="polaroid-inner">
+                        <div class="polaroid-front">
+                            <div class="polaroid-image"
+                                style="background: linear-gradient(135deg, #5f44c9 0%, #A78BFA 100%);">
+                                <i data-lucide="camera" class="polaroid-icon"></i>
+                            </div>
+                            <div class="polaroid-caption">When It All Began</div>
+                        </div>
+                        <div class="polaroid-back">
+                            <p class="polaroid-message"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory 2: Late Night Memories -->
+                <div class="polaroid"
+                    data-message="Those late-night talks where we shared our dreams and fears... I fall for you more each time."
+                    data-images="images/latenight1.jpg,images/latenight2.jpg,images/latenight3.jpg">
+                    <div class="polaroid-inner">
+                        <div class="polaroid-front">
+                            <div class="polaroid-image"
+                                style="background: linear-gradient(135deg, #C4B5FD 0%, #A78BFA 100%);">
+                                <i data-lucide="moon" class="polaroid-icon"></i>
+                            </div>
+                            <div class="polaroid-caption">Late Night Talks</div>
+                        </div>
+                        <div class="polaroid-back">
+                            <p class="polaroid-message"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory 3: Laughing Together -->
+                <div class="polaroid"
+                    data-message="Your laugh is my favorite melody. When you're happy, my whole world lights up."
+                    data-images="images/smile1.jpg,images/smile2.jpg,images/smile3.jpg,images/smile4.jpg,images/smile5.jpg,images/smile6.jpg,images/smile7.jpg,images/smile8.jpg,images/smile9.jpg,images/smile10.jpg">
+                    <div class="polaroid-inner">
+                        <div class="polaroid-front">
+                            <div class="polaroid-image"
+                                style="background: linear-gradient(135deg, #7C3AED 0%, #5B21B6 100%);">
+                                <i data-lucide="smile" class="polaroid-icon"></i>
+                            </div>
+                            <div class="polaroid-caption">Your Smile</div>
+                        </div>
+                        <div class="polaroid-back">
+                            <p class="polaroid-message"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory 4: Special Date -->
+                <div class="polaroid"
+                    data-message="Remember that special day we spent together where you become a Student Nurse and the day that we celebrate together our 2nd anniversary. Those days are so very special to us."
+                    data-images="images/special1.jpg,images/special2.jpg,images/special3.jpg,images/special4.jpg,images/special5.jpg,images/special6.jpg,images/special7.jpg,images/special8.jpg,images/special9.jpg,images/special10.jpg">
+                    <div class="polaroid-inner">
+                        <div class="polaroid-front">
+                            <div class="polaroid-image"
+                                style="background: linear-gradient(135deg, #DDD6FE 0%, #C4B5FD 100%);">
+                                <i data-lucide="calendar-heart" class="polaroid-icon"></i>
+                            </div>
+                            <div class="polaroid-caption">That Special Day</div>
+                        </div>
+                        <div class="polaroid-back">
+                            <p class="polaroid-message"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory 5: Food/Cafe Date -->
+                <div class="polaroid"
+                    data-message="Our food dates are my favorite. Sharing meals with you makes everything taste better."
+                    data-images="images/food1.jpg,images/food2.jpg,images/food3.jpg,images/food4.jpg,images/food5.jpg,images/food6.jpg,images/food7.jpg,images/food8.jpg,images/food9.jpg">
+                    <div class="polaroid-inner">
+                        <div class="polaroid-front">
+                            <div class="polaroid-image"
+                                style="background: linear-gradient(135deg, #E879F9 0%, #A855F7 100%);">
+                                <i data-lucide="coffee" class="polaroid-icon"></i>
+                            </div>
+                            <div class="polaroid-caption">Our Food Dates</div>
+                        </div>
+                        <div class="polaroid-back">
+                            <p class="polaroid-message"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory 6: Cinema Date -->
+                <div class="polaroid"
+                    data-message="Sitting beside you in the dark, sharing popcorn, holding your hand during the movie... pure happiness."
+                    data-images="images/cinema1.jpg,images/cinema2.jpg,images/cinema3.jpg,images/cinema4.jpg,images/cinema5.jpg,images/cinema6.jpg,images/cinema7.jpg,images/cinema8.jpg,images/cinema9.jpg">
+                    <div class="polaroid-inner">
+                        <div class="polaroid-front">
+                            <div class="polaroid-image"
+                                style="background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);">
+                                <i data-lucide="clapperboard" class="polaroid-icon"></i>
+                            </div>
+                            <div class="polaroid-caption">Cinema Date</div>
+                        </div>
+                        <div class="polaroid-back">
+                            <p class="polaroid-message"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory 7: Selfies/Silly Photos -->
+                <div class="polaroid"
+                    data-message="I love how we can be completely ourselves together. You bring out the best in me."
+                    data-images="images/selfie1.jpg,images/selfie2.jpg,images/selfie3.jpg,images/selfie4.jpg,images/selfie5.jpg,images/selfie6.jpg,images/selfie7.jpg,images/selfie8.jpg,images/selfie9.jpg,images/selfie10.jpg,images/selfie11.jpg,images/selfie12.jpg">
+                    <div class="polaroid-inner">
+                        <div class="polaroid-front">
+                            <div class="polaroid-image"
+                                style="background: linear-gradient(135deg, #F0ABFC 0%, #C026D3 100%);">
+                                <i data-lucide="sparkles" class="polaroid-icon"></i>
+                            </div>
+                            <div class="polaroid-caption">Being Ourselves</div>
+                        </div>
+                        <div class="polaroid-back">
+                            <p class="polaroid-message"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory 8: Forever Person -->
+                <div class="polaroid"
+                    data-message="In a world full of people, somehow I found you. My person, my forever, my everything."
+                    data-images="images/forever1.jpg,images/forever2.jpg,images/forever3.jpg,images/forever4.jpg,images/forever5.jpg,images/forever6.jpg,images/forever7.jpg,images/forever8.jpg,images/forever9.jpg,images/forever10.jpg,images/forever11.jpg">
+                    <div class="polaroid-inner">
+                        <div class="polaroid-front">
+                            <div class="polaroid-image"
+                                style="background: linear-gradient(135deg, #A78BFA 0%, #8B5CF6 100%);">
+                                <i data-lucide="infinity" class="polaroid-icon"></i>
+                            </div>
+                            <div class="polaroid-caption">My Forever</div>
+                        </div>
+                        <div class="polaroid-back">
+                            <p class="polaroid-message"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <!-- Section 4: Reasons I Love You -->
+    <section class="reasons-section" id="reasons">
+        <div class="container">
+            <h2 class="section-title">Reasons I Love You</h2>
+            <p class="section-subtitle">An endless list, but here are a few</p>
+
+            <div class="reasons-grid">
+                <div class="reason-card" data-delay="0">
+                    <span class="reason-number">01</span>
+                    <p class="reason-text">Your smile lights up my entire world</p>
+                </div>
+                <div class="reason-card" data-delay="100">
+                    <span class="reason-number">02</span>
+                    <p class="reason-text">The way you laugh at my silly jokes</p>
+                </div>
+                <div class="reason-card" data-delay="200">
+                    <span class="reason-number">03</span>
+                    <p class="reason-text">How you make everything feel like home</p>
+                </div>
+                <div class="reason-card" data-delay="300">
+                    <span class="reason-number">04</span>
+                    <p class="reason-text">Your kindness to everyone around you</p>
+                </div>
+                <div class="reason-card" data-delay="400">
+                    <span class="reason-number">05</span>
+                    <p class="reason-text">The way you understand me without words</p>
+                </div>
+                <div class="reason-card" data-delay="500">
+                    <span class="reason-number">06</span>
+                    <p class="reason-text">How you support all my dreams</p>
+                </div>
+                <div class="reason-card" data-delay="600">
+                    <span class="reason-number">07</span>
+                    <p class="reason-text">Your voice is my favorite melody</p>
+                </div>
+                <div class="reason-card" data-delay="700">
+                    <span class="reason-number">08</span>
+                    <p class="reason-text">The comfort I feel in your presence</p>
+                </div>
+                <div class="reason-card" data-delay="800">
+                    <span class="reason-number">09</span>
+                    <p class="reason-text">How you make ordinary moments magical</p>
+                </div>
+                <div class="reason-card" data-delay="900">
+                    <span class="reason-number">10</span>
+                    <p class="reason-text">Simply because you are you</p>
+                </div>
+                <div class="reason-card" data-delay="1000">
+                    <span class="reason-number">11</span>
+                    <p class="reason-text">The way your eyes light up when you're excited</p>
+                </div>
+                <div class="reason-card" data-delay="1100">
+                    <span class="reason-number">12</span>
+                    <p class="reason-text">How you always know how to make me feel better</p>
+                </div>
+                <div class="reason-card" data-delay="1200">
+                    <span class="reason-number">13</span>
+                    <p class="reason-text">Your hugs feel like coming home</p>
+                </div>
+                <div class="reason-card" data-delay="1300">
+                    <span class="reason-number">14</span>
+                    <p class="reason-text">The little things you do to show you care</p>
+                </div>
+                <div class="reason-card" data-delay="1400">
+                    <span class="reason-number">15</span>
+                    <p class="reason-text">How patient and understanding you are with me</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4.5: What You Mean To Me -->
+    <section class="meaning-section" id="meaning">
+        <div class="container">
+            <h2 class="section-title">What You Mean To Me</h2>
+            <p class="section-subtitle">Words from my heart</p>
+
+            <div class="meaning-grid">
+                <div class="meaning-card">
+                    <div class="meaning-icon">
+                        <i data-lucide="sun" class="icon-large"></i>
+                    </div>
+                    <h3 class="meaning-title">My Sunshine</h3>
+                    <p class="meaning-text">You brighten even my darkest days. Your presence alone makes everything
+                        better.</p>
+                </div>
+                <div class="meaning-card">
+                    <div class="meaning-icon">
+                        <i data-lucide="shield" class="icon-large"></i>
+                    </div>
+                    <h3 class="meaning-title">My Safe Place</h3>
+                    <p class="meaning-text">With you, I can be completely myself. You're my comfort zone, my peace.</p>
+                </div>
+                <div class="meaning-card">
+                    <div class="meaning-icon">
+                        <i data-lucide="compass" class="icon-large"></i>
+                    </div>
+                    <h3 class="meaning-title">My Adventure</h3>
+                    <p class="meaning-text">Life with you is never boring. Every day is a new chapter in our beautiful
+                        story.</p>
+                </div>
+                <div class="meaning-card">
+                    <div class="meaning-icon">
+                        <i data-lucide="heart" class="icon-large"></i>
+                    </div>
+                    <h3 class="meaning-title">My Everything</h3>
+                    <p class="meaning-text">You are my best friend, my partner, my love. Simply my everything.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4.6: Things I Want To Do With You -->
+    <section class="bucket-section" id="bucketlist">
+        <div class="container">
+            <h2 class="section-title">Things I Want To Do With You</h2>
+            <p class="section-subtitle">Our bucket list of dreams</p>
+
+            <div class="bucket-grid">
+                <div class="bucket-item">
+                    <div class="bucket-checkbox">
+                        <i data-lucide="check" class="icon"></i>
+                    </div>
+                    <span class="bucket-text">Watch the sunrise together</span>
+                </div>
+                <div class="bucket-item">
+                    <div class="bucket-checkbox">
+                        <i data-lucide="check" class="icon"></i>
+                    </div>
+                    <span class="bucket-text">Take a spontaneous road trip</span>
+                </div>
+                <div class="bucket-item">
+                    <div class="bucket-checkbox">
+                        <i data-lucide="check" class="icon"></i>
+                    </div>
+                    <span class="bucket-text">Cook a meal together</span>
+                </div>
+                <div class="bucket-item">
+                    <div class="bucket-checkbox">
+                        <i data-lucide="check" class="icon"></i>
+                    </div>
+                    <span class="bucket-text">Dance in the rain</span>
+                </div>
+                <div class="bucket-item">
+                    <div class="bucket-checkbox">
+                        <i data-lucide="check" class="icon"></i>
+                    </div>
+                    <span class="bucket-text">Build our own little traditions</span>
+                </div>
+                <div class="bucket-item">
+                    <div class="bucket-checkbox">
+                        <i data-lucide="check" class="icon"></i>
+                    </div>
+                    <span class="bucket-text">Have a movie marathon all night</span>
+                </div>
+                <div class="bucket-item">
+                    <div class="bucket-checkbox">
+                        <i data-lucide="check" class="icon"></i>
+                    </div>
+                    <span class="bucket-text">Take matching couple photos</span>
+                </div>
+                <div class="bucket-item">
+                    <div class="bucket-checkbox">
+                        <i data-lucide="check" class="icon"></i>
+                    </div>
+                    <span class="bucket-text">Write love letters to each other</span>
+                </div>
+                <div class="bucket-item">
+                    <div class="bucket-checkbox">
+                        <i data-lucide="check" class="icon"></i>
+                    </div>
+                    <span class="bucket-text">Visit somewhere new together</span>
+                </div>
+                <div class="bucket-item">
+                    <div class="bucket-checkbox">
+                        <i data-lucide="check" class="icon"></i>
+                    </div>
+                    <span class="bucket-text">Grow old together, still holding hands</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Love Letter -->
+    <section class="letter-section" id="loveletter">
+        <div class="container">
+            <h2 class="section-title">A Letter For You</h2>
+            <p class="section-subtitle">Words from my heart</p>
+
+            <div class="love-letter-card">
+                <div class="letter-paper-texture">
+                    <p class="letter-greeting">My Dearest,</p>
+                    <p class="letter-body">
+                        I never knew what love truly meant until I found you. You came into my life
+                        like a gentle breeze on a summer day, and suddenly everything made sense.
+                    </p>
+                    <p class="letter-body">
+                        Every moment we share becomes a cherished memory. Your laughter echoes
+                        in my mind like the sweetest song, and your smile... oh, your smile could
+                        light up the darkest night.
+                    </p>
+                    <p class="letter-body">
+                        Thank you for being my safe place, my adventure partner, and my best friend.
+                        Thank you for loving me through my flaws and for seeing the best in me even
+                        when I couldn't see it myself.
+                    </p>
+                    <p class="letter-body">
+                        I promise to cherish every moment with you, to grow with you, and to love
+                        you more with each passing day. You are my today and all of my tomorrows.
+                    </p>
+                    <p class="letter-closing">Forever and always yours,</p>
+                    <p class="letter-signature-name">With all my love <i data-lucide="heart" class="inline-icon"></i>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Our Future Together -->
+    <section class="future-section" id="future">
+        <div class="container">
+            <h2 class="section-title">Our Future Together</h2>
+            <p class="section-subtitle">Dreams I want to share with you</p>
+
+            <div class="future-grid">
+                <div class="future-card">
+                    <div class="future-icon">
+                        <i data-lucide="home" class="icon-large"></i>
+                    </div>
+                    <h3 class="future-title">Our Home</h3>
+                    <p class="future-text">A place filled with love, laughter, comfort and us</p>
+                </div>
+                <div class="future-card">
+                    <div class="future-icon">
+                        <i data-lucide="plane" class="icon-large"></i>
+                    </div>
+                    <h3 class="future-title">Adventures</h3>
+                    <p class="future-text">Exploring the world together, hand in hand</p>
+                </div>
+                <div class="future-card">
+                    <div class="future-icon">
+                        <i data-lucide="sunset" class="icon-large"></i>
+                    </div>
+                    <h3 class="future-title">Sunsets</h3>
+                    <p class="future-text">Watching countless sunsets, growing old together</p>
+                </div>
+                <div class="future-card">
+                    <div class="future-icon">
+                        <i data-lucide="heart" class="icon-large"></i>
+                    </div>
+                    <h3 class="future-title">Forever</h3>
+                    <p class="future-text">A lifetime of love, joy, and beautiful moments</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: My Promise -->
+    <section class="promise-section" id="promise">
+        <div class="container">
+            <h2 class="section-title">My Promise To You</h2>
+            <p class="section-subtitle">Vows from my heart</p>
+
+            <div class="promise-container">
+                <div class="promise-item">
+                    <div class="promise-icon">
+                        <i data-lucide="hand-heart" class="icon-medium"></i>
+                    </div>
+                    <p class="promise-text">I promise to always be your biggest supporter and cheerleader</p>
+                </div>
+                <div class="promise-item">
+                    <div class="promise-icon">
+                        <i data-lucide="moon-star" class="icon-medium"></i>
+                    </div>
+                    <p class="promise-text">I promise to hold your hand through every storm and celebrate every sunshine
+                    </p>
+                </div>
+                <div class="promise-item">
+                    <div class="promise-icon">
+                        <i data-lucide="sparkle" class="icon-medium"></i>
+                    </div>
+                    <p class="promise-text">I promise to choose you, every day, without hesitation</p>
+                </div>
+                <div class="promise-item">
+                    <div class="promise-icon">
+                        <i data-lucide="heart-handshake" class="icon-medium"></i>
+                    </div>
+                    <p class="promise-text">I promise to love you unconditionally, completely, and endlessly</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 8: Valentine Question -->
+    <section class="valentine-section" id="valentine">
+        <div class="container">
+            <h2 class="section-title">One Last Thing...</h2>
+            <p class="section-subtitle">I have something special for you</p>
+
+            <!-- Envelope Trigger -->
+            <div class="envelope-trigger" id="envelopeTrigger">
+                <div class="envelope-icon">
+                    <i data-lucide="mail" class="icon-xlarge"></i>
+                </div>
+                <p class="envelope-label">Click to Open</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Full-Screen Letter Card Overlay -->
+    <div class="letter-overlay" id="letterOverlay">
+        <div class="letter-card">
+            <!-- Card Front (Cover) -->
+            <div class="card-cover" id="cardCover">
+                <div class="cover-decoration">
+                    <i data-lucide="heart" class="icon-cover"></i>
+                    <i data-lucide="heart" class="icon-cover"></i>
+                    <i data-lucide="heart" class="icon-cover"></i>
+                </div>
+                <h2 class="cover-title">For You</h2>
+                <p class="cover-subtitle">With all my love</p>
+                <p class="cover-hint">Click to open</p>
+            </div>
+
+            <!-- Card Inside -->
+            <div class="card-inside" id="cardInside">
+                <button class="card-close" id="cardClose" aria-label="Close">
+                    <i data-lucide="x" class="icon"></i>
+                </button>
+                <div class="card-content">
+                    <div class="card-hearts">
+                        <i data-lucide="heart" class="icon-cover"></i>
+                        <i data-lucide="heart" class="icon-cover"></i>
+                        <i data-lucide="heart" class="icon-cover"></i>
+                    </div>
+                    <h2 class="card-question">Will you be my Valentine?</h2>
+                    <p class="card-message">
+                        From the moment I met you, my world became brighter.
+                        Every day with you is a gift I never want to stop receiving.
+                        You are my sunshine, my laughter, my everything.
+                    </p>
+                    <div class="card-buttons">
+                        <button class="btn btn-valentine" data-answer="yes">Yes</button>
+                        <button class="btn btn-valentine" data-answer="ofcourse">Of course</button>
+                    </div>
+                    <p class="card-signature">Forever yours <i data-lucide="heart" class="inline-icon"></i></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Celebration Overlay -->
+    <div class="celebration-overlay" id="celebration">
+        <!-- Animated Background Confetti -->
+        <div class="celebration-confetti" id="celebrationConfetti"></div>
+
+        <!-- Floating Hearts Background -->
+        <div class="celebration-hearts" id="celebrationHearts"></div>
+
+        <!-- Main Content Card -->
+        <div class="celebration-content">
+            <!-- Animated Heart Ring -->
+            <div class="celebration-ring">
+                <div class="ring-heart"><i data-lucide="heart" class="ring-icon"></i></div>
+                <div class="ring-heart"><i data-lucide="heart" class="ring-icon"></i></div>
+                <div class="ring-heart"><i data-lucide="heart" class="ring-icon"></i></div>
+                <div class="ring-heart"><i data-lucide="heart" class="ring-icon"></i></div>
+                <div class="ring-heart"><i data-lucide="heart" class="ring-icon"></i></div>
+                <div class="ring-heart"><i data-lucide="heart" class="ring-icon"></i></div>
+            </div>
+
+            <!-- Big Animated Heart -->
+            <div class="celebration-main-heart">
+                <i data-lucide="heart" class="main-heart-icon"></i>
+            </div>
+
+            <!-- Success Checkmark -->
+            <div class="celebration-check">
+                <i data-lucide="check" class="check-icon"></i>
+            </div>
+
+            <!-- Text Content -->
+            <h2 class="celebration-title">You Made Me The Happiest!</h2>
+            <p class="celebration-subtitle">I can't wait to spend forever with you</p>
+            <p class="celebration-message">I love you more than words can ever say. 💜</p>
+
+            <!-- Animated Icons Row -->
+            <div class="celebration-icons">
+                <i data-lucide="sparkles" class="icon-celebration"></i>
+                <i data-lucide="heart" class="icon-celebration filled"></i>
+                <i data-lucide="sparkles" class="icon-celebration"></i>
+            </div>
+
+            <!-- Close/Continue Button -->
+            <button class="celebration-close-btn" id="celebrationClose">
+                <span>Continue Our Story</span>
+                <i data-lucide="arrow-right" class="icon"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Memory Modal with Carousel -->
+    <div class="memory-modal" id="memoryModal">
+        <div class="memory-modal-overlay"></div>
+        <div class="memory-modal-content">
+            <button class="memory-modal-close" id="memoryModalClose">
+                <i data-lucide="x"></i>
+            </button>
+
+            <!-- Image Carousel -->
+            <div class="memory-carousel">
+                <div class="memory-carousel-images" id="carouselImages">
+                    <!-- Images inserted by JS -->
+                </div>
+
+                <!-- Navigation Arrows -->
+                <button class="carousel-arrow carousel-prev" id="carouselPrev">
+                    <i data-lucide="chevron-left"></i>
+                </button>
+                <button class="carousel-arrow carousel-next" id="carouselNext">
+                    <i data-lucide="chevron-right"></i>
+                </button>
+
+                <!-- Dot Indicators -->
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+
+            <div class="memory-modal-info">
+                <h3 class="memory-modal-caption" id="memoryModalCaption"></h3>
+                <p class="memory-modal-message" id="memoryModalMessage"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons after DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+    </script>
+</body>
+
+</html>
